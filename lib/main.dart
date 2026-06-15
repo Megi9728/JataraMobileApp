@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'pages/welcome_page.dart';
+import 'pages/page_login.dart';
 import 'pages/page_beranda.dart';
 import 'pages/page_pesanan.dart';
-import 'pages/page_favorit.dart';
 import 'pages/page_profil.dart';
+import 'pages/page_daftar.dart';
 
 void main() {
   runApp(const RentalApp());
@@ -32,19 +32,22 @@ class RentalApp extends StatelessWidget {
         builder: (context, snapshot) {
           // Jika data belum siap, munculkan loading
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Scaffold(body: Center(child: CircularProgressIndicator()));
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
           }
           // Jika sudah login (true), langsung ke MainNavigation
           if (snapshot.data == true) {
             return const MainNavigation();
           }
-          // Jika belum, ke WelcomePage
-          return const WelcomePage();
+          // Jika belum, ke PageLogin
+          return const PageLogin();
         },
       ),
       routes: {
         '/main': (context) => const MainNavigation(),
-        '/welcome': (context) => const WelcomePage(),
+        '/login': (context) => const PageLogin(),
+        '/register': (context) => const PageDaftar(),
       },
     );
   }
@@ -70,7 +73,6 @@ class _MainNavigationState extends State<MainNavigation> {
   final List<Widget> _pages = const [
     PageBeranda(),
     PagePesanan(),
-    PageFavorit(),
     PageProfil(),
   ];
 
@@ -103,18 +105,15 @@ class _MainNavigationState extends State<MainNavigation> {
         backgroundColor: const Color(0xFF0D1B3E),
         elevation: 0,
         automaticallyImplyLeading: false,
-        title: const Row(
-          children: [
-            Text(
-              'JATARA',
-              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
-            ),
-          ],
+        title: Image.asset(
+          'assets/appbarlogo.png',
+          height: 40,
+          fit: BoxFit.contain,
         ),
         actions: [
           // Lingkaran Inisial Nama di kanan atas
           GestureDetector(
-            onTap: () => _onNavTap(3), // Klik inisial langsung ke Profil
+            onTap: () => _onNavTap(2), // Klik inisial langsung ke Profil
             child: Container(
               margin: const EdgeInsets.only(right: 14),
               width: 38,
@@ -145,10 +144,18 @@ class _MainNavigationState extends State<MainNavigation> {
         selectedItemColor: const Color(0xFF0D1B3E),
         unselectedItemColor: Colors.grey,
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: 'Beranda'),
-          BottomNavigationBarItem(icon: Icon(Icons.receipt_long_outlined), label: 'Pesanan'),
-          BottomNavigationBarItem(icon: Icon(Icons.favorite_border), label: 'Favorit'),
-          BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Profil'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            label: 'Beranda',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.receipt_long_outlined),
+            label: 'Pesanan',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            label: 'Profil',
+          ),
         ],
       ),
     );

@@ -11,6 +11,7 @@ class PageProfil extends StatefulWidget {
 class _PageProfilState extends State<PageProfil> {
   String userName = "..."; // Default sebelum data muncul
   String userEmail = "...";
+  String userPhone = "...";
 
   @override
   void initState() {
@@ -24,39 +25,69 @@ class _PageProfilState extends State<PageProfil> {
     setState(() {
       userName = prefs.getString('userName') ?? "Pengguna";
       userEmail = prefs.getString('userEmail') ?? "email@tidak.ada";
+      userPhone = prefs.getString('userPhone') ?? "Belum ada no. telp";
     });
   }
 
   // Fungsi untuk Logout
   Future<void> prosesLogout(BuildContext context) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.clear();
+    
+    // Menghapus sesi login
+    await prefs.remove('isLoggedIn');
+    await prefs.remove('userName');
+    await prefs.remove('userEmail');
+    await prefs.remove('userPhone');
+
     if (context.mounted) {
-      Navigator.pushReplacementNamed(context, '/welcome');
+      Navigator.pushReplacementNamed(context, '/login');
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Center(
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(20.0),
       child: Column(
         children: [
           const SizedBox(height: 20),
-          const Icon(Icons.account_circle, size: 100, color: Colors.blue),
-          const Text('Profil Saya', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+          const Icon(Icons.account_circle, size: 100, color: Color(0xFF0D1B3E)),
+          const Text(
+            'Profil Saya',
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          ),
           const Divider(),
           const SizedBox(height: 10),
-          
-          // Menampilkan Nama & Email yang tadi diinput
-          Text('Nama: $userName', style: const TextStyle(fontSize: 18)),
-          const SizedBox(height: 5),
-          Text('Email: $userEmail', style: const TextStyle(fontSize: 16, color: Colors.grey)),
-          
+
+          // Menampilkan informasi pengguna
+          SizedBox(
+            width: double.infinity,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Nama: $userName',
+                  style: const TextStyle(fontSize: 18, color: Colors.black),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Email: $userEmail',
+                  style: const TextStyle(fontSize: 18, color: Colors.black),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'No. Telp: $userPhone',
+                  style: const TextStyle(fontSize: 18, color: Colors.black),
+                ),
+              ],
+            ),
+          ),
+
           const SizedBox(height: 40),
-          
+
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.red, 
+              backgroundColor: Colors.red,
               foregroundColor: Colors.white,
               padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 15),
             ),
