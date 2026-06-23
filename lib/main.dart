@@ -5,7 +5,6 @@ import 'pages/auth/page_login.dart';
 import 'pages/auth/page_daftar.dart';
 import 'pages/beranda/page_beranda.dart';
 import 'pages/pesanan/page_pesanan.dart';
-import 'pages/favorit/page_favorit.dart';
 import 'pages/profil/page_profil.dart';
 
 void main() {
@@ -79,7 +78,6 @@ class _MainNavigationState extends State<MainNavigation> {
   final List<Widget> _pages = const [
     PageBeranda(),
     PagePesanan(),
-    PageFavorit(),
     PageProfil(),
   ];
 
@@ -121,7 +119,7 @@ class _MainNavigationState extends State<MainNavigation> {
         actions: [
           // Lingkaran Inisial Nama di kanan atas
           GestureDetector(
-            onTap: () => _onNavTap(3), // Klik inisial langsung ke Profil
+            onTap: () => _onNavTap(2), // Klik inisial langsung ke Profil
             child: Container(
               margin: const EdgeInsets.only(right: 14),
               width: 38,
@@ -154,7 +152,6 @@ class _MainNavigationState extends State<MainNavigation> {
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home_outlined), label: 'Beranda'),
           BottomNavigationBarItem(icon: Icon(Icons.receipt_long_outlined), label: 'Pesanan'),
-          BottomNavigationBarItem(icon: Icon(Icons.favorite_border), label: 'Favorit'),
           BottomNavigationBarItem(icon: Icon(Icons.person_outline), label: 'Profil'),
         ],
       ),

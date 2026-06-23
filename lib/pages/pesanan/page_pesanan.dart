@@ -42,7 +42,7 @@ class _PagePesananState extends State<PagePesanan> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.list_alt, size: 50, color: Colors.grey),
+            Icon(Icons.receipt_long_outlined, size: 50, color: Colors.grey),
             SizedBox(height: 10),
             Text('Belum ada pesanan.', style: TextStyle(fontSize: 18)),
           ],
@@ -74,6 +74,25 @@ class _PagePesananState extends State<PagePesanan> {
                 Text(
                   'Total Harga: ${pesanan['totalPrice']}',
                   style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.blue),
+                ),
+                const SizedBox(height: 15),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.green, // Warna hijau agar berkesan 'Aksi Pembayaran'
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: () {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Pembayaran Berhasil! Terima kasih telah menyewa kendaraan kami.'),
+                          backgroundColor: Colors.green,
+                        ),
+                      );
+                    },
+                    child: const Text('BAYAR SEKARANG', style: TextStyle(fontWeight: FontWeight.bold)),
+                  ),
                 ),
               ],
             ),
