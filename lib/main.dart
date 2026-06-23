@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'pages/welcome_page.dart';
-import 'pages/page_beranda.dart';
-import 'pages/page_pesanan.dart';
-import 'pages/page_favorit.dart';
-import 'pages/page_profil.dart';
+import 'pages/auth/welcome_page.dart';
+import 'pages/auth/page_login.dart';
+import 'pages/auth/page_daftar.dart';
+import 'pages/beranda/page_beranda.dart';
+import 'pages/pesanan/page_pesanan.dart';
+import 'pages/favorit/page_favorit.dart';
+import 'pages/profil/page_profil.dart';
 
 void main() {
   runApp(const RentalApp());
@@ -23,6 +25,11 @@ class RentalApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF0D1B3E),
           secondary: const Color(0xFFFFD700),
+        ),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFF0D1B3E),
+          foregroundColor: Colors.white,
+          centerTitle: true,
         ),
         useMaterial3: true,
       ),
@@ -45,6 +52,8 @@ class RentalApp extends StatelessWidget {
       routes: {
         '/main': (context) => const MainNavigation(),
         '/welcome': (context) => const WelcomePage(),
+        '/login': (context) => const PageLogin(),
+        '/daftar': (context) => const PageDaftar(),
       },
     );
   }
@@ -100,14 +109,12 @@ class _MainNavigationState extends State<MainNavigation> {
     return Scaffold(
       backgroundColor: const Color(0xFFF5F6FA),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0D1B3E),
-        elevation: 0,
         automaticallyImplyLeading: false,
         title: const Row(
           children: [
             Text(
               'JATARA',
-              style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18),
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
             ),
           ],
         ),
