@@ -19,7 +19,7 @@ class _PageProfilState extends State<PageProfil> {
     _loadUserData(); 
   }
 
-  // Fungsi untuk mengambil data dari memori HP
+
   Future<void> _loadUserData() async {
     final prefs = await SharedPreferences.getInstance();
     setState(() {
@@ -29,7 +29,7 @@ class _PageProfilState extends State<PageProfil> {
     });
   }
 
-  // Fungsi untuk Logout
+
   Future<void> prosesLogout(BuildContext context) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.clear();
@@ -50,7 +50,7 @@ class _PageProfilState extends State<PageProfil> {
             const Divider(),
             const SizedBox(height: 10),
             
-            // Menampilkan Nama, Email & Telp
+
             Text('Nama: $userName', style: const TextStyle(fontSize: 18)),
             const SizedBox(height: 5),
             Text('Email: $userEmail', style: const TextStyle(fontSize: 16, color: Colors.grey)),

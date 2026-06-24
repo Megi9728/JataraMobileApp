@@ -99,7 +99,7 @@ class _PageDaftarState extends State<PageDaftar> {
                         passwordController.text.isNotEmpty) {
                       await simpanDaftar();
                       if (context.mounted) {
-                        // Kembali ke halaman root yang ada navigation stacknya
+
                         Navigator.pushNamedAndRemoveUntil(context, '/main', (route) => false);
                       }
                     } else {

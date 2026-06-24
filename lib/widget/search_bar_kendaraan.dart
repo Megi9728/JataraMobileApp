@@ -8,7 +8,7 @@ class SearchBarKendaraan extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextField(
-      onChanged: onChanged, // Tetap biarkan fungsi ini agar pencarian tetap jalan
+      onChanged: onChanged,
       decoration: InputDecoration(
         hintText: 'Cari Nama kendaraan',
         prefixIcon: const Icon(Icons.search),

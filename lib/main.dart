@@ -32,19 +32,19 @@ class RentalApp extends StatelessWidget {
         ),
         useMaterial3: true,
       ),
-      // Kita pakai FutureBuilder untuk cek status login di awal aplikasi jalan
+
       home: FutureBuilder<bool>(
         future: checkLoginStatus(),
         builder: (context, snapshot) {
-          // Jika data belum siap, munculkan loading
+
           if (snapshot.connectionState == ConnectionState.waiting) {
             return const Scaffold(body: Center(child: CircularProgressIndicator()));
           }
-          // Jika sudah login (true), langsung ke MainNavigation
+
           if (snapshot.data == true) {
             return const MainNavigation();
           }
-          // Jika belum, ke WelcomePage
+
           return const WelcomePage();
         },
       ),
@@ -57,7 +57,7 @@ class RentalApp extends StatelessWidget {
     );
   }
 
-  // Fungsi cek login
+
   Future<bool> checkLoginStatus() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getBool('isLoggedIn') ?? false;
@@ -73,7 +73,7 @@ class MainNavigation extends StatefulWidget {
 
 class _MainNavigationState extends State<MainNavigation> {
   int _selectedIndex = 0;
-  String userInitial = "?"; // Default kalau nama tidak ada
+  String userInitial = "?";
 
   final List<Widget> _pages = const [
     PageBeranda(),
@@ -84,10 +84,10 @@ class _MainNavigationState extends State<MainNavigation> {
   @override
   void initState() {
     super.initState();
-    _loadUserInitial(); // Ambil inisial nama saat aplikasi dibuka
+    _loadUserInitial();
   }
 
-  // Fungsi ambil nama dan potong jadi 1 huruf depan
+
   Future<void> _loadUserInitial() async {
     final prefs = await SharedPreferences.getInstance();
     String? name = prefs.getString('userName');
@@ -117,9 +117,9 @@ class _MainNavigationState extends State<MainNavigation> {
           ],
         ),
         actions: [
-          // Lingkaran Inisial Nama di kanan atas
+
           GestureDetector(
-            onTap: () => _onNavTap(2), // Klik inisial langsung ke Profil
+            onTap: () => _onNavTap(2),
             child: Container(
               margin: const EdgeInsets.only(right: 14),
               width: 38,
@@ -130,7 +130,7 @@ class _MainNavigationState extends State<MainNavigation> {
               ),
               child: Center(
                 child: Text(
-                  userInitial, // Ini adalah huruf depan namamu!
+                  userInitial,
                   style: const TextStyle(
                     color: Color(0xFF0D1B3E),
                     fontWeight: FontWeight.bold,

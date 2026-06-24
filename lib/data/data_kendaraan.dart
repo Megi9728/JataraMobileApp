@@ -1,5 +1,5 @@
-// Data kendaraan terpusat
-// Semua halaman bisa mengimpor file ini
+
+
 
 const List<Map<String, dynamic>> daftarKendaraan = [
   {

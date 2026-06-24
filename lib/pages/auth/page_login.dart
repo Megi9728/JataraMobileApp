@@ -16,7 +16,7 @@ class _PageLoginState extends State<PageLogin> {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('isLoggedIn', true);
     await prefs.setString('userName', nameController.text);
-    // Kosongkan email/telp jika login (atau gunakan data dummy)
+
     await prefs.setString('userEmail', 'user@example.com');
   }
 

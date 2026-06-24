@@ -22,7 +22,7 @@ class WelcomePage extends StatelessWidget {
                   width: 150,
                   height: 150,
                   errorBuilder: (context, error, stackTrace) {
-                    // Fallback kalau gambarnya belum dimasukkan
+
                     return const Icon(
                       Icons.car_rental,
                       size: 100,

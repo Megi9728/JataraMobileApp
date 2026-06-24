@@ -8,7 +8,7 @@ class KartuKendaraan extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Card yang cocok untuk format kotak (grid)
+
     return Card(
       color: Colors.white,
       elevation: 2,

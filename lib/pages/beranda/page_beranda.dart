@@ -11,24 +11,24 @@ class PageBeranda extends StatefulWidget {
 }
 
 class _PageBerandaState extends State<PageBeranda> {
-  // Simpan data kendaraan yang sudah difilter
+
   List<Map<String, dynamic>> kendaraanDitampilkan = [];
 
   @override
   void initState() {
     super.initState();
-    // Awalnya tampilkan semua kendaraan
+
     kendaraanDitampilkan = List.from(daftarKendaraan);
   }
 
-  // Fungsi untuk memfilter kendaraan berdasarkan nama
+
   void cariKendaraan(String keyword) {
     setState(() {
       if (keyword.isEmpty) {
-        // Kalau kosong, kembalikan ke daftar semula
+
         kendaraanDitampilkan = List.from(daftarKendaraan);
       } else {
-        // Filter nama yang mengandung huruf yang diketik (mengabaikan huruf besar/kecil)
+
         kendaraanDitampilkan = daftarKendaraan
             .where((mobil) => mobil['name']
                 .toString()
@@ -52,20 +52,20 @@ class _PageBerandaState extends State<PageBeranda> {
           ),
           const SizedBox(height: 15),
           
-          // Masukkan Search Bar di sini
+
           SearchBarKendaraan(onChanged: cariKendaraan),
           const SizedBox(height: 15),
 
           Expanded(
-            // Pakai GridView biar jadi 2 kolom (2x2)
+
             child: kendaraanDitampilkan.isEmpty
                 ? const Center(child: Text('Kendaraan tidak ditemukan'))
                 : GridView.builder(
                     gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2, // Jumlah kolom
-                      crossAxisSpacing: 10, // Jarak antar kolom
-                      mainAxisSpacing: 10, // Jarak atas-bawah
-                      childAspectRatio: 0.85, // Proporsi tinggi/lebar kotak
+                      crossAxisCount: 2,
+                      crossAxisSpacing: 10,
+                      mainAxisSpacing: 10,
+                      childAspectRatio: 0.85,
                     ),
                     itemCount: kendaraanDitampilkan.length,
                     itemBuilder: (context, index) {

@@ -80,7 +80,7 @@ class _PagePesananState extends State<PagePesanan> {
                   width: double.infinity,
                   child: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green, // Warna hijau agar berkesan 'Aksi Pembayaran'
+                      backgroundColor: Colors.green,
                       foregroundColor: Colors.white,
                     ),
                     onPressed: () {

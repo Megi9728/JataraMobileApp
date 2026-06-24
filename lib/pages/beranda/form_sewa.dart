@@ -15,33 +15,34 @@ class _FormSewaState extends State<FormSewa> {
   final durasiController = TextEditingController();
 
   Future<void> _pesan() async {
-    // Validasi sederhana
     if (namaPenyewaController.text.isEmpty || durasiController.text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text("Harap isi semua data!")),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text("Harap isi semua data!")));
       return;
     }
 
     final prefs = await SharedPreferences.getInstance();
     List<String> daftarLama = prefs.getStringList('daftarPesanan') ?? [];
-    
-    // Simpan data tanpa logika ribet
+
     Map<String, dynamic> pesananBaru = {
       'vehicleName': widget.vehicle['name'],
       'renterName': namaPenyewaController.text,
       'duration': durasiController.text,
-      'totalPrice': "Rp ${widget.vehicle['price']} x ${durasiController.text} Hari", // Tampilan harga sederhana
+      'totalPrice':
+          "Rp ${widget.vehicle['price']} x ${durasiController.text} Hari",
     };
-    
+
     daftarLama.add(jsonEncode(pesananBaru));
     await prefs.setStringList('daftarPesanan', daftarLama);
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Berhasil menyewa ${widget.vehicle['name']}!"), backgroundColor: Colors.green),
+        SnackBar(
+          content: Text("Berhasil menyewa ${widget.vehicle['name']}!"),
+          backgroundColor: Colors.green,
+        ),
       );
-      // Kembali ke halaman beranda/utama
       Navigator.popUntil(context, (route) => route.isFirst);
     }
   }
@@ -56,11 +57,20 @@ class _FormSewaState extends State<FormSewa> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Kendaraan: ${widget.vehicle['name']}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              Text(
+                'Kendaraan: ${widget.vehicle['name']}',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               const SizedBox(height: 5),
-              Text('Harga per hari: Rp ${widget.vehicle['price']}', style: const TextStyle(fontSize: 16)),
+              Text(
+                'Harga per hari: Rp ${widget.vehicle['price']}',
+                style: const TextStyle(fontSize: 16),
+              ),
               const SizedBox(height: 30),
-            
+
               const Text('Nama Penyewa:', style: TextStyle(fontSize: 16)),
               const SizedBox(height: 8),
               TextField(
@@ -71,7 +81,7 @@ class _FormSewaState extends State<FormSewa> {
                 ),
               ),
               const SizedBox(height: 20),
-              
+
               const Text('Durasi (Hari):', style: TextStyle(fontSize: 16)),
               const SizedBox(height: 8),
               TextField(
@@ -93,9 +103,12 @@ class _FormSewaState extends State<FormSewa> {
                     foregroundColor: Colors.white,
                   ),
                   onPressed: _pesan,
-                  child: const Text('KONFIRMASI SEWA', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+                  child: const Text(
+                    'KONFIRMASI SEWA',
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
                 ),
-              )
+              ),
             ],
           ),
         ),
